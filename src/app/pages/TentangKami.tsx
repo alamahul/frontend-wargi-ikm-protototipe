@@ -6,25 +6,6 @@ import {
 } from "lucide-react";
 
 export function TentangKami() {
-  const visiMisi = [
-    {
-      icon: Eye,
-      title: "Visi",
-      items: [
-        "Menjadikan Kabupaten Garut sebagai pusat industri kecil menengah yang berdaya saing, inovatif, dan berkelanjutan di Jawa Barat."
-      ],
-    },
-    {
-      icon: Target,
-      title: "Misi",
-      items: [
-        "Meningkatkan kualitas dan kapasitas produksi IKM melalui pembinaan berkelanjutan.",
-        "Mendorong digitalisasi dan inovasi teknologi di sektor industri kecil menengah.",
-        "Memperluas akses pasar domestik dan internasional bagi produk IKM Garut.",
-        "Memfasilitasi legalitas usaha dan sertifikasi produk bagi seluruh pelaku IKM.",
-      ],
-    },
-  ];
 
   const team = [
     { name: "Ir. H. Ahmad Sutisna, M.Si", role: "Kepala Dinas Perindustrian dan Perdagangan", avatar: "AS" },
@@ -58,7 +39,7 @@ export function TentangKami() {
               <div className="inline-block glass px-4 py-2 rounded-full">
                 <span className="text-sm text-primary font-medium flex items-center gap-2">
                   <Building2 className="w-4 h-4" />
-                  Tentang Kami
+                  Profil Dinas
                 </span>
               </div>
               <h1 className="text-4xl md:text-5xl font-bold tracking-tight leading-tight">
@@ -68,70 +49,28 @@ export function TentangKami() {
               <p className="text-lg text-muted-foreground leading-relaxed max-w-lg">
                 Berkomitmen penuh untuk membina, mendampingi, dan memajukan seluruh pelaku Industri Kecil Menengah (IKM) di Kabupaten Garut menuju kemandirian ekonomi.
               </p>
-            </div>
 
-            {/* SVG Illustration - Team Collaboration */}
-            <div className="flex items-center justify-center">
-              <svg viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-w-md drop-shadow-xl">
-                {/* Building */}
-                <rect x="130" y="60" width="140" height="180" rx="10" fill="#1e3a5f" stroke="#14b8a6" strokeWidth="2"/>
-                {/* Windows */}
-                {[0, 1, 2].map((row) =>
-                  [0, 1, 2].map((col) => (
-                    <rect key={`${row}-${col}`} x={150 + col * 40} y={80 + row * 50} width="25" height="30" rx="3" fill="#14b8a6" opacity={0.15 + row * 0.1}/>
-                  ))
-                )}
-                {/* Door */}
-                <rect x="180" y="205" width="40" height="35" rx="4" fill="#14b8a6" opacity="0.4"/>
-                <circle cx="213" cy="222" r="2" fill="#14b8a6"/>
-                {/* Roof/Sign */}
-                <rect x="155" y="50" width="90" height="18" rx="4" fill="#14b8a6" opacity="0.3"/>
-                <text x="200" y="63" textAnchor="middle" fill="#14b8a6" fontSize="8" fontWeight="bold">DISPERINDAG</text>
+              <div className="mt-8 pt-8 border-t border-border/50 max-w-xl">
+                <h3 className="text-2xl font-bold mb-4 flex items-center gap-2 text-foreground">
+                  <Eye className="w-6 h-6 text-teal-500" />
+                  Visi
+                </h3>
+                <p className="text-muted-foreground leading-relaxed italic mb-8 border-l-4 border-teal-500 pl-4 py-1 bg-teal-500/5">
+                  "Terwujudnya Garut Hebat dan Berkelanjutan melalui sektor industri kecil menengah."
+                </p>
 
-                {/* Data Cloud */}
-                <ellipse cx="320" cy="80" rx="45" ry="30" fill="#1e3a5f" stroke="#f97316" strokeWidth="1.5" opacity="0.6"/>
-                <text x="320" y="84" textAnchor="middle" fill="#f97316" fontSize="10" opacity="0.7">DATA</text>
-                {/* Connection from building to cloud */}
-                <line x1="270" y1="100" x2="280" y2="90" stroke="#14b8a6" strokeWidth="1.5" strokeDasharray="4 2" opacity="0.4"/>
-
-                {/* People row */}
-                {[80, 150, 220, 290].map((x, i) => (
-                  <g key={i}>
-                    <circle cx={x} cy="270" r={10 + (i === 1 ? 2 : 0)} fill="none" stroke={i % 2 === 0 ? "#14b8a6" : "#f97316"} strokeWidth="1.5"/>
-                    <circle cx={x} cy={266} r={4} fill={i % 2 === 0 ? "#14b8a6" : "#f97316"} opacity="0.4"/>
-                    <path d={`M${x - 12} 290 C${x - 12} 282 ${x + 12} 282 ${x + 12} 290`} fill={i % 2 === 0 ? "#14b8a6" : "#f97316"} opacity="0.2"/>
-                  </g>
-                ))}
-                {/* Connection lines between people */}
-                <line x1="92" y1="275" x2="138" y2="275" stroke="#14b8a6" strokeWidth="1" strokeDasharray="3 2" opacity="0.3"/>
-                <line x1="162" y1="275" x2="208" y2="275" stroke="#f97316" strokeWidth="1" strokeDasharray="3 2" opacity="0.3"/>
-                <line x1="232" y1="275" x2="278" y2="275" stroke="#14b8a6" strokeWidth="1" strokeDasharray="3 2" opacity="0.3"/>
-
-                {/* Ground */}
-                <line x1="40" y1="300" x2="370" y2="300" stroke="#14b8a6" strokeWidth="1" opacity="0.2"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Visi & Misi */}
-      <section className="py-20 bg-slate-50 dark:bg-slate-900/30">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Visi & Misi</h2>
-            <p className="text-muted-foreground">Arah dan tujuan kami dalam membangun ekosistem industri yang kuat.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {visiMisi.map((section, i) => (
-              <div key={i} className="glass p-8 rounded-2xl border border-border/30">
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${i === 0 ? "from-teal-500 to-emerald-500" : "from-blue-500 to-indigo-500"} flex items-center justify-center mb-6 shadow-lg`}>
-                  <section.icon className="w-7 h-7 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold mb-4">{section.title}</h3>
+                <h3 className="text-2xl font-bold mb-4 flex items-center gap-2 text-foreground">
+                  <Target className="w-6 h-6 text-teal-500" />
+                  Misi
+                </h3>
                 <ul className="space-y-3">
-                  {section.items.map((item, j) => (
+                  {[
+                    "Meningkatkan daya saing dan nilai tambah produk IKM Garut.",
+                    "Mewujudkan sumber daya manusia IKM yang unggul, inovatif, dan adaptif.",
+                    "Mendorong pemanfaatan teknologi digital dan otomatisasi produksi.",
+                    "Meningkatkan akses permodalan dan fasilitasi legalitas usaha.",
+                    "Memperluas jaringan pemasaran di tingkat nasional dan internasional."
+                  ].map((item, j) => (
                     <li key={j} className="flex gap-3 text-sm text-muted-foreground leading-relaxed">
                       <div className="w-1.5 h-1.5 rounded-full bg-teal-500 mt-2 shrink-0"></div>
                       {item}
@@ -139,10 +78,17 @@ export function TentangKami() {
                   ))}
                 </ul>
               </div>
-            ))}
+            </div>
+
+            {/* SVG Illustration - Team Collaboration */}
+            <div className="flex items-center justify-center">
+              <img src="/lambang-garut.webp" alt="Logo Garut" className="w-100 h-100 object-contain" />
+            </div>
           </div>
         </div>
       </section>
+
+
 
       {/* Mengenal WARGI IKM */}
       <section className="py-20 relative overflow-hidden">
@@ -174,7 +120,7 @@ export function TentangKami() {
                 </div>
               </div>
             </div>
-            
+
             <div className="space-y-6 order-1 lg:order-2">
               <div className="inline-block glass px-4 py-2 rounded-full">
                 <span className="text-sm text-teal-600 dark:text-teal-400 font-medium flex items-center gap-2">
@@ -201,31 +147,38 @@ export function TentangKami() {
         </div>
       </section>
 
-      {/* Struktur Organisasi / Tim */}
+      {/* Manfaat & Target Pembinaan */}
       <section className="py-20 bg-slate-50 dark:bg-slate-900/30">
         <div className="container mx-auto px-4 md:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Struktur Organisasi</h2>
-            <p className="text-muted-foreground">Tim penggerak pembinaan dan pengembangan IKM Kabupaten Garut.</p>
-            <div className="mt-4 inline-block bg-blue-500/10 text-blue-700 dark:text-blue-400 text-xs font-medium px-4 py-2 rounded-lg border border-blue-500/20">
-              *Catatan: Foto resmi para pimpinan akan diunggah untuk meningkatkan transparansi dan keterbukaan publik.
-            </div>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Manfaat & Target Pembinaan</h2>
+            <p className="text-muted-foreground">Program kami dirancang untuk memberikan dampak nyata bagi kemajuan dan kesejahteraan IKM Garut.</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {team.map((person, i) => (
-              <div key={i} className="glass p-6 rounded-2xl border border-border/30 text-center hover:border-teal-500/30 transition-all group hover:-translate-y-1 duration-300">
-                <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-background shadow-xl mx-auto mb-5 bg-slate-200 dark:bg-slate-800 flex items-center justify-center">
-                  <img 
-                    src={`https://placehold.co/150x150/e2e8f0/64748b?text=Foto\\nResmi`} 
-                    alt={`Foto ${person.name}`}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <h4 className="font-semibold text-base mb-1 text-foreground">{person.name}</h4>
-                <p className="text-sm text-teal-600 dark:text-teal-400 font-medium">{person.role}</p>
+            <div className="glass p-8 rounded-2xl border border-border/30 text-center hover:border-teal-500/30 transition-all hover:-translate-y-1 duration-300">
+              <div className="w-16 h-16 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center mx-auto mb-6">
+                <BarChart3 className="w-8 h-8" />
               </div>
-            ))}
+              <h4 className="font-bold text-xl mb-3 text-foreground">Peningkatan Omzet</h4>
+              <p className="text-muted-foreground text-sm leading-relaxed">Melalui optimalisasi produksi dan pendampingan bisnis, target kami adalah peningkatan omzet IKM secara berkesinambungan.</p>
+            </div>
+
+            <div className="glass p-8 rounded-2xl border border-border/30 text-center hover:border-blue-500/30 transition-all hover:-translate-y-1 duration-300">
+              <div className="w-16 h-16 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-6">
+                <Target className="w-8 h-8" />
+              </div>
+              <h4 className="font-bold text-xl mb-3 text-foreground">Perluasan Pasar</h4>
+              <p className="text-muted-foreground text-sm leading-relaxed">Membantu IKM menjangkau pasar yang lebih luas melalui pemasaran digital, pameran, dan kemitraan dengan retail modern.</p>
+            </div>
+
+            <div className="glass p-8 rounded-2xl border border-border/30 text-center hover:border-orange-500/30 transition-all hover:-translate-y-1 duration-300">
+              <div className="w-16 h-16 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mx-auto mb-6">
+                <Award className="w-8 h-8" />
+              </div>
+              <h4 className="font-bold text-xl mb-3 text-foreground">Standarisasi Kualitas</h4>
+              <p className="text-muted-foreground text-sm leading-relaxed">Fasilitasi legalitas dan sertifikasi (Halal, PIRT, SNI) untuk meningkatkan daya saing dan kepercayaan konsumen.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -240,7 +193,7 @@ export function TentangKami() {
               </div>
               <h2 className="text-3xl font-bold tracking-tight">Landasan Hukum</h2>
             </div>
-            
+
             <div className="space-y-4">
               {[
                 "Undang-Undang Republik Indonesia Nomor 3 Tahun 2014 tentang Perindustrian.",

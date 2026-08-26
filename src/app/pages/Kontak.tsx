@@ -82,7 +82,7 @@ export function Kontak() {
             <div className="glass p-8 rounded-2xl border border-border/30">
               <h3 className="text-xl font-bold mb-2">Kirim Pesan</h3>
               <p className="text-sm text-muted-foreground mb-6">Isi formulir berikut dan tim kami akan segera merespons.</p>
-              
+
               <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
@@ -135,16 +135,16 @@ export function Kontak() {
               <div className="glass rounded-2xl overflow-hidden border border-border/30 flex-1 min-h-[300px]">
                 <iframe
                   title="Lokasi Disperindag Garut"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.8!2d107.908!3d-7.227!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMTMnMzcuMCJTIDEwN8KwNTQnMzEuMyJF!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2084.815512233558!2d107.90180632560329!3d-7.194385551489859!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68b0fdb3dd744b%3A0x54ec882fde715fd6!2sDisperindag!5e0!3m2!1sid!2sid!4v1787707663019!5m2!1sid!2sid"
                   width="100%"
                   height="100%"
                   style={{ border: 0, minHeight: "300px" }}
                   allowFullScreen
                   loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
+                  referrerPolicy="strict-origin-when-cross-origin"
                 />
               </div>
-              
+
               {/* Photo of Building */}
               <div className="glass rounded-2xl overflow-hidden border border-border/30 relative group">
                 <img

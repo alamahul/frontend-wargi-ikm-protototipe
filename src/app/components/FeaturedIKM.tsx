@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Button } from "./ui/button";
 import { ChevronRight, MapPin, Tag } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./ui/carousel";
 
 export function FeaturedIKM() {
   const ikms = [
@@ -47,33 +48,47 @@ export function FeaturedIKM() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {ikms.map((ikm) => (
-            <Link key={ikm.id} to={`/direktori-ikm/${ikm.id}`} className="group rounded-2xl overflow-hidden glass border border-border/50 hover:border-teal-500/30 transition-all shadow-sm hover:shadow-xl hover:-translate-y-1 bg-card block">
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
-                <ImageWithFallback 
-                  src={ikm.image} 
-                  alt={ikm.name} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-5">
-                <h3 className="font-medium text-lg mb-2 text-card-foreground group-hover:text-teal-600 transition-colors line-clamp-1">{ikm.name}</h3>
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <MapPin className="w-3.5 h-3.5" />
-                    <span>{ikm.location}</span>
+        <Carousel
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+          className="w-full mb-12 relative px-4 sm:px-0"
+        >
+          <CarouselContent className="-ml-4 sm:-ml-6">
+            {ikms.map((ikm) => (
+              <CarouselItem key={ikm.id} className="pl-4 sm:pl-6 md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
+                <Link to={`/direktori-ikm/${ikm.id}`} className="group rounded-2xl overflow-hidden glass border border-border/50 hover:border-teal-500/30 transition-all shadow-sm hover:shadow-xl hover:-translate-y-1 bg-card block h-full">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
+                    <ImageWithFallback 
+                      src={ikm.image} 
+                      alt={ikm.name} 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Tag className="w-3.5 h-3.5" />
-                    <span>{ikm.category}</span>
+                  <div className="p-5">
+                    <h3 className="font-medium text-lg mb-2 text-card-foreground group-hover:text-teal-600 transition-colors line-clamp-1">{ikm.name}</h3>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <MapPin className="w-3.5 h-3.5" />
+                        <span>{ikm.location}</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <Tag className="w-3.5 h-3.5" />
+                        <span>{ikm.category}</span>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
+                </Link>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <div className="hidden sm:block">
+            <CarouselPrevious className="-left-4 lg:-left-12 bg-white dark:bg-slate-900 border-border/50 text-foreground hover:bg-teal-50 dark:hover:bg-teal-900/20 hover:text-teal-600 dark:hover:text-teal-400" />
+            <CarouselNext className="-right-4 lg:-right-12 bg-white dark:bg-slate-900 border-border/50 text-foreground hover:bg-teal-50 dark:hover:bg-teal-900/20 hover:text-teal-600 dark:hover:text-teal-400" />
+          </div>
+        </Carousel>
 
 
         <div className="flex justify-center">

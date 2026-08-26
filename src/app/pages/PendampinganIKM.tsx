@@ -39,24 +39,21 @@ export function PendampinganIKM() {
     },
   ];
 
-  const testimonials = [
+  const harapanManfaat = [
     {
-      name: "Kang Yudi",
-      business: "Pengrajin Jaket Kulit Sukaregang",
-      image: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&q=80&w=400",
-      quote: "Awalnya bingung soal perizinan, tapi setelah didampingi tim WARGI, ngurus NIB dan izin usaha jadi gampang banget. Orderan sekarang bisa masuk ke instansi pemerintah karena legalitas sudah lengkap.",
+      title: "Peningkatan Skala Usaha",
+      desc: "Dengan pendampingan teknis dan manajerial, IKM diharapkan mampu meningkatkan efisiensi produksi dan memperluas skala bisnis secara berkelanjutan.",
+      icon: Activity,
     },
     {
-      name: "Teh Nisa",
-      business: "Kopi Mawar & Roastery",
-      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400",
-      quote: "Setelah didampingi Disperindag untuk sertifikasi Halal dan re-branding kemasan, omzet Kopi Mawar naik 300% dan produk kami berhasil tembus masuk ke rak minimarket lokal di Garut.",
+      title: "Jangkauan Pasar Lebih Luas",
+      desc: "Fasilitasi pemasaran digital dan sertifikasi produk membuka peluang bagi IKM Garut untuk menembus pasar nasional hingga internasional.",
+      icon: Sparkles,
     },
     {
-      name: "Bapak Asep",
-      business: "Sentra Dodol Asli Garut",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400",
-      quote: "Ikut bimbingan teknis produksi benar-benar membuka mata. Sekarang standarisasi proses dapur produksi kami jauh lebih higienis dan umur simpan dodol jadi lebih panjang.",
+      title: "Kemandirian Ekonomi",
+      desc: "Melalui bimbingan bisnis dan akses pembiayaan yang tepat, IKM dapat mandiri secara finansial dan berkontribusi besar pada ekonomi daerah.",
+      icon: ShieldCheck,
     }
   ];
 
@@ -312,9 +309,7 @@ export function PendampinganIKM() {
                     {item.description}
                   </p>
                   
-                  <div className="mt-8 flex items-center text-sm font-semibold text-teal-600 dark:text-teal-400 opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
-                    Pelajari Detail <ChevronRight className="ml-1 w-4 h-4" />
-                  </div>
+
                 </div>
               </motion.div>
             ))}
@@ -322,7 +317,7 @@ export function PendampinganIKM() {
         </div>
       </section>
 
-      {/* Testimoni / Kisah Sukses (NEW) */}
+      {/* Harapan & Manfaat (NEW) */}
       <section className="py-24 bg-slate-900 text-white relative overflow-hidden">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-0 right-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
@@ -336,15 +331,15 @@ export function PendampinganIKM() {
             viewport={{ once: true }}
             className="text-center max-w-3xl mx-auto mb-16"
           >
-            <h2 className="text-teal-400 font-semibold tracking-wider uppercase text-sm mb-3">Bukti Nyata</h2>
-            <h3 className="text-3xl md:text-5xl font-bold mb-6 tracking-tight">Kisah Sukses IKM Binaan</h3>
+            <h2 className="text-teal-400 font-semibold tracking-wider uppercase text-sm mb-3">Tujuan Program</h2>
+            <h3 className="text-3xl md:text-5xl font-bold mb-6 tracking-tight">Harapan & Manfaat</h3>
             <p className="text-slate-400 text-lg">
-              Mereka telah membuktikan bahwa dengan pendampingan yang tepat, industri kecil bisa melangkah menjadi pemain besar.
+              Kami berkomitmen untuk mendorong setiap IKM binaan agar dapat mencapai potensi maksimal mereka melalui pendampingan berkelanjutan.
             </p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((testi, i) => (
+            {harapanManfaat.map((item, i) => (
               <motion.div 
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
@@ -353,24 +348,14 @@ export function PendampinganIKM() {
                 transition={{ delay: i * 0.15 }}
                 className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-3xl p-8 relative group hover:border-teal-500/50 hover:bg-slate-800/80 transition-all duration-300 shadow-xl"
               >
-                <Quote className="absolute top-8 right-8 w-12 h-12 text-slate-700/30 group-hover:text-teal-500/20 transition-colors" />
-                <div className="flex gap-1 mb-6 text-orange-400">
-                  {[...Array(5)].map((_, idx) => (
-                    <Star key={idx} className="w-4 h-4 fill-current" />
-                  ))}
+                <item.icon className="absolute top-8 right-8 w-12 h-12 text-slate-700/30 group-hover:text-teal-500/20 transition-colors" />
+                <div className="w-14 h-14 rounded-full bg-teal-500/20 flex items-center justify-center mb-6 relative z-10">
+                  <item.icon className="w-7 h-7 text-teal-400" />
                 </div>
-                <p className="text-slate-300 leading-relaxed mb-8 relative z-10 italic">
-                  "{testi.quote}"
+                <h4 className="font-bold text-white text-xl mb-4 relative z-10">{item.title}</h4>
+                <p className="text-slate-300 leading-relaxed relative z-10">
+                  {item.desc}
                 </p>
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-slate-600 group-hover:border-teal-400 transition-colors shrink-0">
-                    <img src={testi.image} alt={testi.name} className="w-full h-full object-cover" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-white text-lg">{testi.name}</h4>
-                    <p className="text-sm text-teal-400">{testi.business}</p>
-                  </div>
-                </div>
               </motion.div>
             ))}
           </div>
@@ -494,9 +479,6 @@ export function PendampinganIKM() {
               <h2 className="text-3xl font-bold tracking-tight mb-3">Agenda Pembinaan Terdekat</h2>
               <p className="text-slate-600 dark:text-slate-400">Segera amankan posisi Anda! Pendaftaran menggunakan sistem Gelombang (Batch).</p>
             </div>
-            <Link to="/agenda" className="text-teal-600 dark:text-teal-400 font-semibold flex items-center hover:underline whitespace-nowrap">
-              Lihat Semua Agenda <ArrowRight className="ml-1 w-4 h-4" />
-            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

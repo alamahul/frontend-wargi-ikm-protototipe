@@ -94,8 +94,8 @@ export function SignUp() {
         <div className="w-full max-w-md space-y-6 mt-8">
           {/* Logo */}
           <div className="flex items-center gap-3 mb-2">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center shadow-md">
-              <BarChart3 className="w-5 h-5 text-white" />
+            <div className="w-11 h-11 bg-white/10 p-1 flex items-center justify-center shadow-md rounded-xl">
+              <img src="/lambang-garut.webp" alt="Logo Garut" className="w-full h-full object-contain" />
             </div>
             <div>
               <span className="font-bold tracking-tight text-lg leading-tight block">WARGI IKM</span>
@@ -181,7 +181,7 @@ export function SignUp() {
             <div className="flex items-start gap-2 pt-1">
               <input id="agree" type="checkbox" className="rounded border-border accent-teal-500 mt-0.5" />
               <label htmlFor="agree" className="text-xs text-muted-foreground leading-relaxed">
-                Saya menyetujui <Link to="#" className="text-teal-600 font-medium">Syarat & Ketentuan</Link> serta <Link to="#" className="text-teal-600 font-medium">Kebijakan Privasi</Link> WARGI IKM.
+                Saya menyetujui <Link to="/terms-of-service" className="text-teal-600 font-medium hover:underline">Syarat & Ketentuan</Link> serta <Link to="/privacy-policy" className="text-teal-600 font-medium hover:underline">Kebijakan Privasi</Link> WARGI IKM.
               </label>
             </div>
 
@@ -192,7 +192,7 @@ export function SignUp() {
 
           <p className="text-center text-sm text-muted-foreground">
             Sudah punya akun?{" "}
-            <Link to="/sign-in" className="text-teal-600 hover:text-teal-700 font-semibold">
+            <Link to="/login-ikm" className="text-teal-600 hover:text-teal-700 font-semibold">
               Masuk di sini
             </Link>
           </p>

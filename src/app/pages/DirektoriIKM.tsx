@@ -6,96 +6,7 @@ import {
   ChevronDown, ChevronUp, BadgeCheck, X, Image as ImageIcon 
 } from 'lucide-react';
 
-const MOCK_IKM = [
-  {
-    id: 1,
-    name: "Sentra Kuliner Mawar",
-    owner: "Ibu Ratna",
-    sector: "Makanan & Minuman",
-    kbli: "10799",
-    location: "Kec. Tarogong Kidul",
-    employees: 12, // Mikro
-    image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    tags: ["Halal", "PIRT"]
-  },
-  {
-    id: 2,
-    name: "Kerajinan Kulit Sukaregang",
-    owner: "Bapak Asep",
-    sector: "Kerajinan",
-    kbli: "15111",
-    location: "Kec. Garut Kota",
-    employees: 45, // Kecil
-    image: "https://images.unsplash.com/photo-1473042904451-00171c69419d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    tags: ["Ekspor", "SNI"]
-  },
-  {
-    id: 3,
-    name: "Batik Tulis Garutan",
-    owner: "Koperasi Batik",
-    sector: "Tekstil",
-    kbli: "13134",
-    location: "Kec. Tarogong Kidul",
-    employees: 25, // Kecil
-    image: "", // Fallback test
-    tags: ["Warisan Budaya", "Koperasi"]
-  },
-  {
-    id: 4,
-    name: "Kopi Garut Asli",
-    owner: "Kang Yayan",
-    sector: "Minuman",
-    kbli: "10761",
-    location: "Kec. Cikajang",
-    employees: 8, // Mikro
-    image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    tags: ["Organik", "PIRT"]
-  },
-  {
-    id: 5,
-    name: "Akar Wangi Jaya",
-    owner: "Bapak Deni",
-    sector: "Kerajinan",
-    kbli: "16293",
-    location: "Kec. Samarang",
-    employees: 15, // Mikro
-    image: "", // Fallback test
-    tags: ["Ramah Lingkungan"]
-  },
-  {
-    id: 6,
-    name: "Dodol Garut Picnic",
-    owner: "PT Picnic",
-    sector: "Makanan & Minuman",
-    kbli: "10793",
-    location: "Kec. Tarogong Kidul",
-    employees: 120, // Menengah
-    image: "https://images.unsplash.com/photo-1582293041079-7814c2f12063?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    tags: ["Halal", "BPOM", "Legenda"]
-  },
-  {
-    id: 7,
-    name: "Pandai Besi Cibatu",
-    owner: "Pak Ujang",
-    sector: "Logam",
-    kbli: "25931",
-    location: "Kec. Cisaat",
-    employees: 35, // Kecil
-    image: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    tags: ["SNI"]
-  },
-  {
-    id: 8,
-    name: "Jaket Kulit Astiga",
-    owner: "Bapak Rizal",
-    sector: "Kulit",
-    kbli: "14111",
-    location: "Kec. Garut Kota",
-    employees: 55, // Kecil
-    image: "https://images.unsplash.com/photo-1559551409-dadc959f76b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    tags: ["Ekspor", "Halal"]
-  }
-];
+import { ALL_IKM } from "../data/ikmData";
 
 const MAIN_CATEGORIES = ["Semua Kategori", "Makanan & Minuman", "Kerajinan", "Tekstil"];
 const OTHER_CATEGORIES = ["Minuman", "Logam", "Kulit", "Fesyen", "Lainnya"];
@@ -153,12 +64,12 @@ export function DirektoriIKM() {
   const [visibleCount, setVisibleCount] = useState(6);
 
   const filteredIKM = useMemo(() => {
-    return MOCK_IKM.filter(ikm => {
+    return ALL_IKM.filter(ikm => {
       // 1. Search filter
       const searchLower = searchQuery.toLowerCase();
       const matchSearch = 
         ikm.name.toLowerCase().includes(searchLower) ||
-        ikm.sector.toLowerCase().includes(searchLower) ||
+        ikm.owner.toLowerCase().includes(searchLower) ||
         ikm.kbli.includes(searchLower);
 
       // 2. Category filter
@@ -490,7 +401,7 @@ export function DirektoriIKM() {
         {filteredIKM.length > 0 && (
           <div className="mt-16 text-center flex flex-col items-center">
             <p className="text-sm text-slate-500 dark:text-slate-400 mb-4 font-medium">
-              Menampilkan <span className="text-slate-900 dark:text-white">{displayedIKM.length}</span> dari <span className="text-slate-900 dark:text-white">{totalFiltered}</span> IKM
+              Menampilkan <span className="font-semibold text-teal-600 dark:text-teal-400">{filteredIKM.length} IKM</span> dari total <span className="font-semibold">{ALL_IKM.length} IKM</span> terdaftar.
             </p>
             
             {!isAllLoaded ? (
